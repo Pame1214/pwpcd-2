@@ -1,4 +1,4 @@
--- WPCD V0.4.1: execute uma vez no SQL Editor do Supabase (como postgres).
+-- WPCD V0.4.3: execute uma vez no SQL Editor do Supabase (como postgres).
 -- Pré-requisito: tabela public.wpcd_admins da versão 0.3.
 -- Não altera artigos, contas ou administradores existentes.
 begin;
@@ -68,4 +68,34 @@ revoke all on function public.wpcd_list_admins() from public, anon, authenticate
 revoke all on function public.wpcd_set_admin(uuid, boolean) from public, anon, authenticated;
 grant execute on function public.wpcd_list_admins() to authenticated;
 grant execute on function public.wpcd_set_admin(uuid, boolean) to authenticated;
+-- Restringe a consulta direta da tabela de permissões à própria conta.
+-- As consultas administrativas completas usam somente as RPCs protegidas.
+drop policy if exists wpcd_admins_own_uid_only on public.wpcd_admins;
+create policy wpcd_admins_own_uid_only on public.wpcd_admins
+  as restrictive for select to authenticated using (user_id = (select auth.uid()));
+
+create or replace function public.wpcd_list_users(search_term text default '', page_offset integer default 0)
+returns table(user_id uuid, email text, is_admin boolean)
+language plpgsql security definer set search_path = ''
+as $
+declare
+  term text := lower(left(btrim(coalesce(search_term,'')),200));
+begin
+  if auth.uid() is null or not exists (
+    select 1 from public.wpcd_admins a where a.user_id = auth.uid()
+  ) then
+    raise exception 'Administrator required' using errcode = '42501';
+  end if;
+  return query
+    select u.id, u.email::text, (a.user_id is not null)
+    from auth.users u
+    left join public.wpcd_admins a on a.user_id = u.id
+    where term = '' or strpos(lower(coalesce(u.email::text,'')),term)>0
+      or strpos(u.id::text,term)>0
+    order by lower(u.email::text) nulls last, u.id
+    limit 26 offset greatest(0,coalesce(page_offset,0));
+end;
+$;
+revoke all on function public.wpcd_list_users(text, integer) from public, anon, authenticated;
+grant execute on function public.wpcd_list_users(text, integer) to authenticated;
 commit;
