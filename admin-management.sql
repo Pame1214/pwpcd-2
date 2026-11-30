@@ -77,7 +77,7 @@ create policy wpcd_admins_own_uid_only on public.wpcd_admins
 create or replace function public.wpcd_list_users(search_term text default '', page_offset integer default 0)
 returns table(user_id uuid, email text, is_admin boolean)
 language plpgsql security definer set search_path = ''
-as $
+as $wpcd_list_users$
 declare
   term text := lower(left(btrim(coalesce(search_term,'')),200));
 begin
@@ -95,7 +95,7 @@ begin
     order by lower(u.email::text) nulls last, u.id
     limit 26 offset greatest(0,coalesce(page_offset,0));
 end;
-$;
+$wpcd_list_users$;
 revoke all on function public.wpcd_list_users(text, integer) from public, anon, authenticated;
 grant execute on function public.wpcd_list_users(text, integer) to authenticated;
 commit;
