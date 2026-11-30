@@ -1,181 +1,115 @@
-
-<!DOCTYPE html>
-<html lang="pt-BR">
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login System</title>
-
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            background: #101010;
-            color: white;
-            font-family: Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-        }
-
-        .container {
-            background: #1c1c1c;
-            padding: 30px;
-            border: 1px solid #333;
-            border-radius: 12px;
-            width: 350px;
-            max-width: 95%;
-        }
-
-        h2 {
-            text-align: center;
-        }
-
-        input, button {
-            width: 100%;
-            padding: 12px;
-            margin-top: 10px;
-            border-radius: 6px;
-            font-size: 15px;
-        }
-
-        input {
-            background: #292929;
-            border: 1px solid #444;
-            color: white;
-        }
-
-        button {
-            background: #2563eb;
-            color: white;
-            border: none;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #1d4ed8;
-        }
-
-        .secondary {
-            background: #333;
-        }
-
-        #status {
-            font-size: 13px;
-            overflow-wrap: anywhere;
-            text-align: center;
-        }
-
-        [hidden] {
-            display: none !important;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="WPCD — portal de informação, acessibilidade e inclusão.">
+<meta name="theme-color" content="#101522">
+<title>WPCD — Informação sem barreiras</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1320;--panel:#151d2d;--panel2:#1b263a;--line:#2c394e;--text:#f2f5fc;--muted:#aab9d0;--accent:#a7c7ff;--primary:#a9c8ff;--onprimary:#11233f;--focus:#f9cc76;--hero1:#192f50;--hero2:#172237;--mint:#91e1cd;--violet:#d3b8ff;--gold:#f7d28e;--shadow:0 22px 70px #0003;font-size:16px}
+:root[data-theme=light]{color-scheme:light;--bg:#f4f6fb;--panel:#fff;--panel2:#e9eff9;--line:#c9d4e4;--text:#16243a;--muted:#485a73;--accent:#2052a1;--primary:#254f99;--onprimary:#fff;--focus:#875000;--hero1:#e1ecff;--hero2:#f1f5ff;--mint:#146d5b;--violet:#6943a5;--gold:#85570d;--shadow:0 20px 55px #23416a0d}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1.5rem}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65}button,input{font:inherit}button,a,input{touch-action:manipulation}button{cursor:pointer}a{color:var(--accent);text-underline-offset:4px}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:4px}button:disabled{opacity:.65;cursor:wait}[hidden]{display:none!important}svg{display:block}.icon{width:1.25rem;height:1.25rem;flex:none;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}.skip{position:fixed;top:.5rem;left:.5rem;z-index:20;transform:translateY(-160%);background:var(--primary);color:var(--onprimary);padding:.6rem 1rem;border-radius:8px}.skip:focus{transform:none}.wrap{max-width:1320px;margin:auto;padding:0 2rem}.topbar{border-bottom:1px solid var(--line);background:var(--panel)}.top-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;padding-top:.65rem;padding-bottom:.65rem}.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--text);flex-shrink:0}.brand-mark{display:grid;place-items:center;background:var(--primary);color:var(--onprimary);width:44px;height:44px;border-radius:14px}.brand-mark .icon{width:27px;height:27px;stroke-width:2}.brand strong{display:block;font-size:1.35rem;letter-spacing:.05em;line-height:1.1}.brand small{display:block;color:var(--muted);font-size:.73rem;margin-top:.2rem}.tools{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:.65rem 1rem;border-radius:10px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;font-weight:650;text-decoration:none;line-height:1.35}.btn:hover{background:var(--panel2);border-color:var(--muted)}.btn.primary{background:var(--primary);border-color:var(--primary);color:var(--onprimary)}.btn.primary:hover{filter:brightness(.92)}.btn.square{padding:.55rem;min-width:44px}.font-tools{display:flex;gap:.2rem;padding:.15rem;border:1px solid var(--line);border-radius:10px}.font-tools button{border:0;background:transparent;color:var(--text);min-width:42px;min-height:40px;border-radius:7px;font-weight:700}.font-tools button:hover{background:var(--panel2)}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:2rem;padding-top:2rem;padding-bottom:2rem}.sidebar{align-self:start;position:sticky;top:1.25rem}.nav-label{color:var(--muted);font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;font-weight:750;margin:0 0 .75rem .75rem}.side-nav{display:grid;gap:.3rem}.side-nav a{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--muted);padding:.72rem .75rem;border:1px solid transparent;border-radius:10px;font-weight:550;line-height:1.35;min-height:44px}.side-nav a:hover,.side-nav a[aria-current=page]{color:var(--accent);background:var(--panel2);border-color:var(--line)}.side-note{margin-top:2rem;border:1px solid var(--line);border-radius:14px;padding:1rem;background:var(--panel)}.side-note strong{display:block;font-size:.9rem;margin:.55rem 0 .25rem}.side-note p{font-size:.82rem;margin:0;color:var(--muted)}.side-note .icon{color:var(--mint)}main{min-width:0}.hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,30%);align-items:center;gap:1rem;padding:2.4rem 2.5rem;background:linear-gradient(115deg,var(--hero1),var(--hero2));border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}.eyebrow{display:flex;align-items:center;gap:.55rem;color:var(--accent);font-weight:750;font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;margin:0 0 .7rem}.eyebrow:before{content:"";width:8px;height:8px;background:currentColor;border-radius:50%}h1,h2,h3,p{overflow-wrap:break-word}h1{font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.13;letter-spacing:-.045em;margin:.4rem 0 1rem;max-width:15ch}h1 span{color:var(--accent)}.hero p:not(.eyebrow){color:var(--muted);max-width:56ch;margin:0 0 1.25rem;font-size:1rem}.hero .subnote{font-size:.78rem!important;margin:.65rem 0 0!important}.hero-art{width:100%;max-width:240px;justify-self:center;color:var(--accent);opacity:.93}.search{margin:1.6rem 0 2rem}.search label{display:block;font-weight:700;font-size:.9rem;margin-bottom:.5rem}.searchbox{display:flex;gap:.7rem;align-items:center;border:1px solid var(--line);background:var(--panel);padding:.25rem .85rem;border-radius:12px}.searchbox:focus-within{outline:2px solid var(--focus);outline-offset:2px}.searchbox .icon{color:var(--muted)}.searchbox input{background:transparent;color:var(--text);border:0;outline:none!important;min-height:48px;flex:1;min-width:0;width:100%}.searchbox input::placeholder{color:var(--muted)}.searchbox button{border:0;background:transparent;color:var(--muted);min-height:44px;padding:.3rem .5rem;font-weight:650}.section{margin:0 0 2rem}.section-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:.9rem}.section-head h2{margin:0;font-size:1.45rem;letter-spacing:-.025em;line-height:1.3}.section-head p{margin:.3rem 0 0;font-size:.88rem;color:var(--muted)}.cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}.category{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:.65rem;padding:1rem;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--text);min-height:165px;transition:background .15s,border-color .15s}.category:hover,.category[aria-pressed=true]{background:var(--panel2);border-color:var(--accent)}.category[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--accent)}.cat-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:var(--panel2);color:var(--accent)}.cat-icon.mint{color:var(--mint)}.cat-icon.violet{color:var(--violet)}.cat-icon.gold{color:var(--gold)}.cat-icon .icon{width:24px;height:24px}.category strong{overflow-wrap:anywhere;min-width:0;max-width:100%;font-size:.95rem;line-height:1.35}.category small{overflow-wrap:anywhere;max-width:100%;color:var(--muted);font-size:.8rem;line-height:1.45}.category .arrow{margin-top:auto;color:var(--accent);width:16px;height:16px}.filters{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0 1rem}.filter{font-size:.82rem;font-weight:650;min-height:40px;padding:.4rem .8rem;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:99px}.filter:hover,.filter[aria-pressed=true]{color:var(--onprimary);background:var(--primary);border-color:var(--primary)}.article-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}.article-card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:1.1rem;min-height:195px}.article-card:hover{border-color:var(--muted)}.tag{font-size:.73rem;font-weight:750;color:var(--accent);letter-spacing:.045em;text-transform:uppercase}.article-card h3{font-size:1.08rem;line-height:1.35;margin:.65rem 0 .4rem}.article-card p{font-size:.86rem;line-height:1.55;color:var(--muted);margin:0 0 1rem}.read{align-self:flex-start;display:inline-flex;gap:.5rem;align-items:center;margin-top:auto;border:0;background:transparent;color:var(--accent);font-weight:700;font-size:.85rem;padding:.5rem 0;min-height:44px;text-align:left}.read:hover{text-decoration:underline}.read .icon{width:16px;height:16px}.notice{border:1px solid var(--line);background:var(--panel);padding:1rem;border-radius:12px;color:var(--muted);font-size:.88rem}.about{display:flex;gap:1rem;align-items:flex-start;padding:1.15rem;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.about h2{font-size:1.1rem;margin:0 0 .3rem}.about p{font-size:.86rem;margin:0;color:var(--muted)}footer{border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;padding:1.3rem 0}footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}dialog{color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:1.5rem;width:min(92%,460px);max-height:90dvh;overflow:auto;box-shadow:0 24px 100px #0006}dialog::backdrop{background:#080c16b8;backdrop-filter:blur(3px)}dialog.article-dialog{width:min(92%,690px)}.dialog-head{display:flex;justify-content:space-between;gap:1rem;align-items:start}.dialog-head h2{margin:0;line-height:1.3;font-size:1.5rem}.dialog-head .btn{flex:none}.dialog-desc{color:var(--muted);font-size:.9rem;margin:.6rem 0 1.1rem}.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;background:var(--bg);padding:.3rem;border:1px solid var(--line);border-radius:11px;margin-bottom:1rem}.auth-tabs button{border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted);min-height:44px;font-weight:700}.auth-tabs button[aria-pressed=true]{background:var(--panel2);color:var(--text);border-color:var(--line)}.field{display:grid;gap:.35rem;margin:.85rem 0}.field label{font-size:.88rem;font-weight:650}.field input{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:9px;min-height:46px;padding:.7rem}.field small{color:var(--muted);font-size:.78rem}.full{width:100%}.auth-status{min-height:1.5em;color:var(--muted);font-size:.88rem;overflow-wrap:anywhere}.auth-status[data-error=true]{color:var(--gold)}.account-email{overflow-wrap:anywhere}.article-body{color:var(--muted)}.article-body h3{color:var(--text);font-size:1.1rem;margin:1.25rem 0 .25rem}.article-body p{margin:.3rem 0 1rem}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.mobile-nav{display:none}
+@media(max-width:1120px){.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:185px minmax(0,1fr);gap:1.3rem}.wrap{padding-left:1.35rem;padding-right:1.35rem}.hero{padding:1.8rem}.article-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.layout{display:block;padding-top:1rem}.sidebar{position:static;margin-bottom:1rem}.side-note,.nav-label{display:none}.side-nav{display:flex;flex-wrap:wrap;gap:.25rem}.side-nav a{font-size:.82rem;padding:.5rem .65rem}.side-nav .icon{display:none}.top-inner{gap:.65rem}.tools{gap:.35rem}.hero{grid-template-columns:1fr;padding:1.4rem}.hero-art{display:none}.brand small{display:none}.wrap{padding-left:1rem;padding-right:1rem}.hero h1{max-width:none}.article-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.theme-label{display:none}}
+@media(max-width:420px){.article-grid{grid-template-columns:1fr}.category{min-height:145px;padding:.8rem}.top-inner{align-items:flex-start}.brand-mark{width:38px;height:38px}.font-tools button{min-width:36px}.btn{padding:.55rem .75rem}.section-head{align-items:start;flex-direction:column;gap:.2rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
 </head>
-
 <body>
-
-    <div class="container">
-
-        <div id="auth">
-            <h2>Login System</h2>
-
-            <input id="email" type="email"
-                   placeholder="E-mail">
-
-            <input id="password" type="password"
-                   placeholder="Senha">
-
-            <button onclick="login()">Entrar</button>
-
-            <button class="secondary" onclick="register()">
-                Criar conta
-            </button>
-        </div>
-
-        <div id="dashboard" hidden>
-            <h2>Bem-vindo!</h2>
-
-            <p id="userEmail"></p>
-
-            <button onclick="logout()">Sair</button>
-        </div>
-
-        <p id="status"></p>
-
-    </div>
-
-    <script>
-        const db = window.supabase.createClient(
-            "https://quehuhnprveobgefydgp.supabase.co",
-            "sb_publishable_qZhgPlIamii22j5IC1Ed5A_gfbMHWFT"
-        );
-
-        const status = document.getElementById("status");
-
-        function credentials() {
-            return {
-                email: document.getElementById("email").value.trim(),
-                password: document.getElementById("password").value
-            };
-        }
-
-        async function register() {
-            status.textContent = "Criando conta...";
-
-            const { data, error } =
-                await db.auth.signUp(credentials());
-
-            if (error) {
-                status.textContent = error.message;
-                return;
-            }
-
-            status.textContent = data.session
-                ? "Conta criada!"
-                : "Confira seu e-mail para confirmar a conta.";
-        }
-
-        async function login() {
-            status.textContent = "Autenticando...";
-
-            const { error } =
-                await db.auth.signInWithPassword(credentials());
-
-            status.textContent = error
-                ? error.message
-                : "Login realizado!";
-        }
-
-        async function logout() {
-            const { error } = await db.auth.signOut();
-
-            status.textContent = error
-                ? error.message
-                : "Sessão encerrada.";
-        }
-
-        function updateInterface(session) {
-            document.getElementById("auth").hidden = !!session;
-            document.getElementById("dashboard").hidden = !session;
-
-            document.getElementById("userEmail").textContent =
-                session?.user?.email || "";
-
-            if (session) {
-                document.getElementById("password").value = "";
-            }
-        }
-
-        db.auth.onAuthStateChange((event, session) => {
-            updateInterface(session);
-        });
-    </script>
-
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
+<symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2"/><path d="M4 8l8 2 8-2M12 10v5m0-1-4 7m4-7 4 7"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C9 3 5 3 2 4v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-7-1-10 2zm0 0v15"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M3 7h18M6 7l-4 8h8L6 7zm12 0-4 8h8l-4-8z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 8.6c0-5-6.1-6.5-8.8-2.3C9.3 2.1 3.2 3.6 3.2 8.6c0 4.1 8.8 10.4 8.8 10.4s8.8-6.3 8.8-10.4Z"/></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 4a4 4 0 0 0-7 2.5A4 4 0 0 0 4 14a4 4 0 0 0 4 6 4 4 0 0 0 4-2V4zm0 0a4 4 0 0 1 7 2.5 4 4 0 0 1 1 7.5 4 4 0 0 1-4 6 4 4 0 0 1-4-2M5 9c2 0 3 1 3 3m11-3c-2 0-3 1-3 3"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.5A9 9 0 0 1 8.5 4 9 9 0 1 0 20 15.5z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="topbar"><div class="wrap top-inner">
+<a class="brand" href="#inicio" aria-label="WPCD, início"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-access"/></svg></span><span><strong>WPCD</strong><small>Informação e acessibilidade</small></span></a>
+<div class="tools"><div class="font-tools" role="group" aria-label="Tamanho do texto"><button type="button" id="fontDown" aria-label="Diminuir texto">A−</button><button type="button" id="fontReset" aria-label="Restaurar tamanho do texto">A</button><button type="button" id="fontUp" aria-label="Aumentar texto">A+</button></div><button type="button" class="btn" id="theme" aria-label="Ativar tema claro"><svg class="icon" aria-hidden="true"><use id="themeIcon" href="#i-sun"/></svg><span class="theme-label" id="themeLabel">Claro</span></button><button type="button" class="btn primary" id="account"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span id="accountLabel">Entrar</span></button></div>
+</div></header>
+<div class="wrap layout" id="inicio">
+<aside class="sidebar"><p class="nav-label">Navegação</p><nav class="side-nav" aria-label="Navegação principal">
+<a href="#inicio" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Início</a>
+<a href="#categorias"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Categorias</a>
+<a href="#conteudos" data-nav-filter="all"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Conteúdos</a>
+<a href="#conteudos" data-nav-filter="direitos"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg>Direitos e leis</a>
+<a href="#conteudos" data-nav-filter="acessibilidade"><svg class="icon" aria-hidden="true"><use href="#i-access"/></svg>Acessibilidade</a>
+<a href="#sobre"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>Sobre o projeto</a>
+</nav><div class="side-note"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><strong>Aberto a todos</strong><p>O conhecimento não deve ter barreiras. Explore o portal sem precisar criar uma conta.</p></div></aside>
+<main id="main" tabindex="-1">
+<section class="hero" aria-labelledby="heroTitle"><div><p class="eyebrow">Portal de inclusão</p><h1 id="heroTitle">Informação <span>sem barreiras.</span></h1><p>Conheça diferentes deficiências, encontre informações sobre seus direitos e descubra caminhos para uma sociedade mais acessível.</p><a class="btn primary" href="#categorias">Explorar categorias <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><p class="subnote">Acesso gratuito · Sem cadastro obrigatório</p></div>
+<svg class="hero-art" viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="104" stroke="currentColor" stroke-opacity=".17" fill="none" stroke-dasharray="3 7"/><circle cx="120" cy="120" r="80" stroke="currentColor" stroke-opacity=".24" fill="currentColor" fill-opacity=".04"/><path d="M120 39 191 80 191 160 120 201 49 160 49 80Z" stroke="currentColor" stroke-opacity=".32" fill="none"/><circle cx="120" cy="73" r="14" fill="currentColor"/><path d="M75 99 120 111 165 99M120 111v37m0-11-27 45m27-45 27 45" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="49" cy="80" r="5" fill="currentColor"/><circle cx="191" cy="160" r="5" fill="currentColor"/><circle cx="120" cy="201" r="3" fill="currentColor"/></svg></section>
+<div class="search" role="search"><label for="search">O que você procura?</label><div class="searchbox"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="search" placeholder="Ex.: mobilidade reduzida, direitos, inclusão..." aria-controls="articleGrid" autocomplete="off"><button id="clearSearch" type="button" hidden>Limpar</button></div></div>
+<section id="categorias" class="section" aria-labelledby="catTitle"><div class="section-head"><div><h2 id="catTitle">Explore por categoria</h2><p>Encontre assuntos de acordo com o que você precisa.</p></div></div><div class="cat-grid" id="categoryGrid">
+<button type="button" class="category" data-filter="fisica" aria-pressed="false"><span class="cat-icon"><svg class="icon" aria-hidden="true"><use href="#i-access"/></svg></span><strong>Deficiência física</strong><small>Mobilidade e barreiras físicas.</small><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+<button type="button" class="category" data-filter="mental" aria-pressed="false"><span class="cat-icon violet"><svg class="icon" aria-hidden="true"><use href="#i-brain"/></svg></span><strong>Cognição e neurodesenvolvimento</strong><small>Informação, compreensão e apoio.</small><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+<button type="button" class="category" data-filter="direitos" aria-pressed="false"><span class="cat-icon gold"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg></span><strong>Direitos e legislação</strong><small>Leis, inclusão e garantias.</small><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+<button type="button" class="category" data-filter="acessibilidade" aria-pressed="false"><span class="cat-icon mint"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span><strong>Acessibilidade</strong><small>Boas práticas para incluir todos.</small><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+</div></section>
+<section class="section" id="conteudos" aria-labelledby="contentTitle"><div class="section-head"><div><h2 id="contentTitle" tabindex="-1">Conteúdos para você</h2><p>Material introdutório do protótipo, em revisão editorial.</p></div><span id="resultCount" class="tag" role="status" aria-live="polite"></span></div><div class="filters" id="filters" role="group" aria-label="Filtrar conteúdos"><button class="filter" type="button" data-filter="all" aria-pressed="true">Todos</button><button class="filter" type="button" data-filter="fisica" aria-pressed="false">Física</button><button class="filter" type="button" data-filter="mental" aria-pressed="false">Cognição</button><button class="filter" type="button" data-filter="direitos" aria-pressed="false">Direitos</button><button class="filter" type="button" data-filter="acessibilidade" aria-pressed="false">Acessibilidade</button></div><div class="article-grid" id="articleGrid"></div><p class="notice" id="empty" hidden>Nenhum conteúdo encontrado. Tente outro termo ou selecione outra categoria.</p><noscript><p class="notice">Ative o JavaScript para pesquisar e abrir os conteúdos e acessar sua conta.</p></noscript></section>
+<section class="about" id="sobre" aria-labelledby="aboutTitle"><span class="cat-icon mint"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></span><div><h2 id="aboutTitle">Sobre o WPCD</h2><p>Projeto de Trabalho de Conclusão de Curso do Técnico em Informática Integrado ao Ensino Médio do IFSP — Campus Votuporanga. O objetivo é facilitar o acesso a informações sobre deficiências, direitos e inclusão social. Os materiais deste protótipo não substituem orientação profissional.</p></div></section>
+</main></div>
+<footer><div class="wrap"><span>WPCD · IFSP Campus Votuporanga · 2026</span><span>Protótipo acadêmico · Interface em desenvolvimento</span></div></footer>
+<dialog id="authDialog" aria-labelledby="authTitle"><div class="dialog-head"><h2 id="authTitle">Acesse sua conta</h2><button type="button" class="btn square" data-close="authDialog" aria-label="Fechar conta"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+<div id="authGuest"><p class="dialog-desc">A conta permite acessar sua área pessoal. Você pode explorar o portal sem entrar.</p><div class="auth-tabs" role="group" aria-label="Modo de autenticação"><button type="button" id="loginTab" aria-pressed="true">Entrar</button><button type="button" id="signupTab" aria-pressed="false">Criar conta</button></div><form id="authForm"><div class="field"><label for="email">E-mail</label><input id="email" type="email" required autocomplete="email" placeholder="voce@exemplo.com"></div><div class="field"><label for="password">Senha</label><input id="password" type="password" required autocomplete="current-password" minlength="6" aria-describedby="passwordHelp"><small id="passwordHelp">No mínimo 6 caracteres.</small></div><button type="submit" class="btn primary full" id="authSubmit">Entrar</button></form></div>
+<div id="authUser" hidden><p class="dialog-desc">Sessão autenticada no Supabase.</p><p class="account-email" id="userEmail"></p><p class="dialog-desc">A personalização de perfil será implementada em uma próxima etapa.</p><button type="button" class="btn full" id="logout">Sair da conta</button></div><p class="auth-status" id="authStatus" role="status" aria-live="polite"></p></dialog>
+<dialog id="articleDialog" class="article-dialog" aria-labelledby="articleTitle"><div class="dialog-head"><div><span class="tag" id="articleTag"></span><h2 id="articleTitle"></h2></div><button type="button" class="btn square" data-close="articleDialog" aria-label="Fechar conteúdo"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div><div id="articleBody" class="article-body"></div><p class="notice">Conteúdo introdutório de demonstração. Sujeito a revisão antes da publicação definitiva.</p><button type="button" class="btn" data-close="articleDialog">Voltar aos conteúdos</button></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const icon=name=>`<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const storage={get(key){try{return localStorage.getItem(key)}catch{return null}},set(key,val){try{localStorage.setItem(key,val)}catch{}}};
+// Preferências de interface, armazenadas apenas neste navegador.
+let theme=storage.get('wpcd-theme')==='light'?'light':'dark';
+function applyTheme(){document.documentElement.dataset.theme=theme;$('themeIcon').setAttribute('href',theme==='dark'?'#i-sun':'#i-moon');$('themeLabel').textContent=theme==='dark'?'Claro':'Escuro';$('theme').setAttribute('aria-label',theme==='dark'?'Ativar tema claro':'Ativar tema escuro');document.querySelector('meta[name=theme-color]').content=theme==='dark'?'#101522':'#f4f6fb'}
+applyTheme();$('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';storage.set('wpcd-theme',theme);applyTheme()});
+let fontSize=Number(storage.get('wpcd-font'))||100;fontSize=Math.max(100,Math.min(150,fontSize));
+function font(n){fontSize=Math.max(100,Math.min(150,n));document.documentElement.style.fontSize=fontSize+'%';storage.set('wpcd-font',fontSize)}
+font(fontSize);$('fontDown').onclick=()=>font(fontSize-10);$('fontReset').onclick=()=>font(100);$('fontUp').onclick=()=>font(fontSize+10);
+// Catálogo demonstrativo local. Substituir por conteúdos revisados e/ou tabela pública com RLS.
+const labels={fisica:'Deficiência física',mental:'Cognição e neurodesenvolvimento',direitos:'Direitos e legislação',acessibilidade:'Acessibilidade'};
+const articles=[
+{id:'mobilidade',cat:'fisica',title:'Mobilidade reduzida',desc:'Entenda a importância de remover barreiras à locomoção e à participação social.',body:[['O que é?','A mobilidade reduzida pode dificultar a locomoção e o uso de determinados espaços. As necessidades de apoio variam de pessoa para pessoa.'],['Como promover inclusão?','Planejar trajetos acessíveis, respeitar a autonomia e perguntar antes de oferecer ajuda são atitudes importantes.']],source:'WPD v4.1.3, figura 9 (tema proposto).'},
+{id:'autismo',cat:'mental',title:'Transtorno do Espectro Autista (TEA)',desc:'Informação e respeito às diferentes formas de comunicação e participação.',body:[['Compreensão e respeito','O portal prevê materiais sobre condições relacionadas ao desenvolvimento e à inclusão. As necessidades e preferências de apoio são individuais.'],['Conteúdo em desenvolvimento','Esta seção será ampliada com fontes especializadas e revisão editorial.']],source:'WPD v4.1.3, seção 2.1 (tema citado).'},
+{id:'lbi',cat:'direitos',title:'Lei Brasileira de Inclusão',desc:'Conheça o tema dos direitos, da igualdade e da participação social.',body:[['Sobre a LBI','O referencial teórico do projeto apresenta a Lei nº 13.146/2015 como um marco para a inclusão e a igualdade de condições.'],['O que o portal pretende reunir','Materiais sobre educação, trabalho, acessibilidade e eliminação de barreiras. Consulte sempre a legislação oficial para obter informações atualizadas.']],source:'WPD v4.1.3, seção 2.3.'},
+{id:'digital',cat:'acessibilidade',title:'Acessibilidade digital',desc:'Como sites podem ser mais fáceis de perceber, compreender e utilizar.',body:[['Um ambiente digital mais inclusivo','A acessibilidade digital busca reduzir barreiras à navegação e à compreensão de conteúdos.'],['Boas práticas','Contraste adequado, textos alternativos, navegação por teclado e linguagem clara são recursos abordados no projeto.']],source:'WPD v4.1.3, seção 2.2.'},
+{id:'privacidade',cat:'direitos',title:'Privacidade e proteção de dados',desc:'Por que um portal inclusivo deve coletar apenas os dados necessários.',body:[['Minimização de dados','O projeto propõe limitar a coleta de dados pessoais ao que for necessário para sua finalidade.'],['Proteção de informações','Dados sobre condições de saúde exigem especial cuidado. Este protótipo não solicita laudos ou dados clínicos.']],source:'WPD v4.1.3, seção 2.4.'},
+{id:'inclusao',cat:'acessibilidade',title:'Inclusão social no cotidiano',desc:'Reflexões sobre autonomia, respeito às diferenças e eliminação de barreiras.',body:[['Participação social','A inclusão envolve reconhecer e remover barreiras que dificultam o acesso a informações, serviços e oportunidades.'],['Respeito à autonomia','Escutar as preferências das pessoas e respeitar suas escolhas faz parte de uma convivência inclusiva.']],source:'WPD v4.1.3, seções 1 e 2.1.'}
+];
+let selected='all';const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function render(){const terms=norm($('search').value.trim()).split(/\s+/).filter(Boolean);const shown=articles.filter(a=>(selected==='all'||a.cat===selected)&&terms.every(t=>norm([a.title,a.desc,labels[a.cat],...a.body.flat()].join(' ')).includes(t)));$('articleGrid').replaceChildren();for(const a of shown){const el=document.createElement('article');el.className='article-card';const tag=document.createElement('span');tag.className='tag';tag.textContent=labels[a.cat];const h=document.createElement('h3');h.textContent=a.title;const p=document.createElement('p');p.textContent=a.desc;const b=document.createElement('button');b.type='button';b.className='read';b.innerHTML='Ler conteúdo '+icon('arrow');b.setAttribute('aria-label','Ler: '+a.title);b.onclick=()=>openArticle(a);el.append(tag,h,p,b);$('articleGrid').append(el)}$('empty').hidden=shown.length!==0;$('resultCount').textContent=shown.length===1?'1 conteúdo':shown.length+' conteúdos';$('clearSearch').hidden=!$('search').value;document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===selected)))}
+function filter(val,go=false){selected=val;render();if(go){$('contentTitle').focus({preventScroll:true});$('conteudos').scrollIntoView({block:'start'})}}
+$('search').addEventListener('input',()=>{selected='all';render()});$('search').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('contentTitle').focus({preventScroll:true});$('conteudos').scrollIntoView({block:'start'})}});$('clearSearch').onclick=()=>{$('search').value='';render();$('search').focus()};
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>filter(b.dataset.filter,b.classList.contains('category'))));
+document.querySelectorAll('.side-nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.side-nav a').forEach(x=>x.removeAttribute('aria-current'));a.setAttribute('aria-current','page');if(a.dataset.navFilter){$('search').value='';filter(a.dataset.navFilter)}}));
+function openArticle(a){$('articleTag').textContent=labels[a.cat];$('articleTitle').textContent=a.title;const body=$('articleBody');body.replaceChildren();for(const [title,txt] of a.body){const h=document.createElement('h3');h.textContent=title;const p=document.createElement('p');p.textContent=txt;body.append(h,p)}const src=document.createElement('p');src.textContent='Base do tema: '+a.source;body.append(src);$('articleDialog').showModal()}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());render();
+// Supabase Auth: chave publicável, nunca a senha do banco ou service_role.
+const SUPABASE_URL='https://quehuhnprveobgefydgp.supabase.co';
+const SUPABASE_KEY='sb_publishable_qZhgPlIamii22j5IC1Ed5A_gfbMHWFT';
+let db=null,session=null,mode='login',busy=false;
+function status(message='',error=false){$('authStatus').textContent=message;$('authStatus').dataset.error=String(error)}
+function syncAuth(s){session=s;$('accountLabel').textContent=s?'Minha conta':'Entrar';$('authGuest').hidden=!!s;$('authUser').hidden=!s;$('authTitle').textContent=s?'Minha conta':'Acesse sua conta';$('userEmail').textContent=s?.user?.email||'';if(s)$('password').value=''}
+function setMode(m){mode=m;$('loginTab').setAttribute('aria-pressed',String(m==='login'));$('signupTab').setAttribute('aria-pressed',String(m==='signup'));$('authSubmit').textContent=m==='login'?'Entrar':'Criar conta';$('password').autocomplete=m==='login'?'current-password':'new-password';status()}
+function setBusy(v){busy=v;for(const id of ['authSubmit','loginTab','signupTab','logout'])$(id).disabled=v}
+function authError(e){const message=String(e?.message||'').toLowerCase();if(e?.code==='over_email_send_rate_limit'||message.includes('rate limit'))return 'Limite de envio atingido. Aguarde antes de tentar novamente.';if(e?.code==='invalid_credentials'||message.includes('invalid login'))return 'E-mail ou senha incorretos.';if(e?.code==='email_not_confirmed'||message.includes('email not confirmed'))return 'Confirme seu e-mail antes de entrar.';if(e?.code==='weak_password')return 'Escolha uma senha mais forte.';if(message.includes('fetch'))return 'Não foi possível conectar. Verifique sua internet.';return 'Não foi possível concluir. Confira os dados e tente novamente.'}
+$('account').onclick=()=>{status(db?'':'Autenticação indisponível. Verifique a conexão e recarregue.',!db);$('authDialog').showModal()};$('loginTab').onclick=()=>setMode('login');$('signupTab').onclick=()=>setMode('signup');
+$('authForm').onsubmit=async e=>{e.preventDefault();if(busy)return;if(!db){status('Serviço de autenticação indisponível.',true);return}const credentials={email:$('email').value.trim(),password:$('password').value};setBusy(true);status(mode==='login'?'Entrando...':'Criando conta...');try{if(mode==='signup'){const {data,error}=await db.auth.signUp({...credentials,options:{emailRedirectTo:location.origin+location.pathname}});if(error)throw error;syncAuth(data.session);$('password').value='';status(data.session?'Conta criada.':'Se o cadastro puder ser concluído, confira sua caixa de e-mail.')}else{const {data,error}=await db.auth.signInWithPassword(credentials);if(error)throw error;syncAuth(data.session);status('Login realizado!')}}catch(error){status(authError(error),true)}finally{setBusy(false)}};
+$('logout').onclick=async()=>{if(!db||busy)return;setBusy(true);try{const{error}=await db.auth.signOut();if(error)throw error;syncAuth(null);setMode('login');status('Sessão encerrada.')}catch(error){status(authError(error),true)}finally{setBusy(false)}};
+$('authDialog').addEventListener('close',()=>{$('password').value=''});
+try{if(window.supabase){db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);db.auth.onAuthStateChange((_event,s)=>syncAuth(s))}}catch{db=null}
+</script>
 </body>
 </html>
