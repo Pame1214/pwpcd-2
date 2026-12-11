@@ -1,0 +1,11 @@
+HTML5 é o visual junto ao css
+
+Js é oque linka o supabase ao front e mostra as telas
+
+Supabase é uma organização que cuida do backend que é em postgres usa node, e armazena em hash senhas.
+
+A Vercel conecta-se ao GitHub e publica automaticamente cada commit no plano gratuito,
+hospedando tanto a interface quanto funções de servidor
+
+O Supabase entrega o backend pronto sobre o banco de dados PostgreSQL, cuidando de autenticação (com senhas protegidas por hash), arquivos e APIs. Ao criar o projeto, você recebe uma Project URL,
+uma chave pública (anon) para o frontend e uma chave secreta (service_role) para uso exclusivo no servidor.
